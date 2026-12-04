@@ -7,7 +7,7 @@ export const ROLES = [
   { key: "KRCU", label: "KLiC Regional Coordination Unit (KRCU)", needs: "none" },
   { key: "ALC", label: "ALC Coordinator", needs: "center" },
   { key: "LF", label: "Learning Facilitator (LF)", needs: "center" },
-  { key: "SBU", label: "Strategic Business Unit (SBU)", needs: "none" },
+  { key: "SBU", label: "Strategic Business Unit (SBU)", needs: "district" },
   { key: "DCU", label: "DCU (District Coordination Unit)", needs: "district" },
   { key: "SDC", label: "Skill Development Catalyst (SDC)", needs: "none" },
   { key: "ORG", label: "Organizer Team", needs: "none" },
@@ -19,4 +19,4 @@ export { CENTERS, DISTRICTS };
 /** Value stored in `centerCode`. The attendance software groups/IDs people by this field,
  *  so roles without a center get a stable pseudo-code: "DCU-NAGPUR", "MRCU", "SBU", ... */
 export const pseudoCode = (role: RoleKey, district?: string) =>
-  role === "DCU" ? `DCU-${(district || "").toUpperCase()}` : role;
+  district ? `${role}-${district.toUpperCase()}` : role;
