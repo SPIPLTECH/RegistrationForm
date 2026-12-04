@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@theme { --color-navy: #0f1f3d; --color-brand: #1f9d62; --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+body { background: #f5f7fa; color: #16202e; }
+:focus-visible { outline: 3px solid #1f9d62; outline-offset: 2px; }
+.input { @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-base; }
