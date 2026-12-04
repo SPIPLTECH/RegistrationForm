@@ -63,7 +63,7 @@ export default function Page() {
       </div>}
 
       <div><span className="block text-sm font-medium">Photograph</span>
-      <p className="text-sm text-slate-600">Fill in your details and add a clear, front-facing photograph. It is used for face-recognition attendance at the event.</p>
+
         <p className="mb-2 text-xs text-slate-500">Face the camera, good light, no sunglasses or mask, only you in the photo.</p>
         <input type="file" name="photo" accept="image/*" capture="user" required onChange={e => { const f = e.target.files?.[0] || null; setPhoto(f); setPreview(f ? URL.createObjectURL(f) : ""); }} className="block w-full cursor-pointer rounded-md border border-slate-300 bg-white text-sm text-slate-700 file:mr-4 file:cursor-pointer file:border-0 file:bg-blue-600 file:px-5 file:py-3 file:text-sm file:font-semibold file:text-white hover:file:bg-blue-700" />
         {preview && <img src={preview} alt="Your photo preview" className="mt-3 h-40 w-40 rounded-lg object-cover" />}</div>
